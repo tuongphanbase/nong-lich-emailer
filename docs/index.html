@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lịch nhà nông xưa</title>
+<meta name="description" content="Lịch nhà nông xưa ở ba miền Việt Nam. Chọn ngày và miền để xem ngày ấy các cụ làm ruộng gì, kiêng gì, ăn gì, theo tháng âm và tiết khí. Mỗi mục ghi rõ sách và số trang, chỗ nào chưa có sách ghi thì để trống.">
+<link rel="icon" href="data:,">
+<meta name="description" content="Ngày này các cụ làm ruộng gì, kiêng gì, ăn gì, theo từng miền, có ghi sách và số trang.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Phudu:wght@600;700&display=swap">
+<style>:root{color-scheme:light dark;
+--nen:light-dark(#f3f7ee,#12180f);--chu:light-dark(#1b2616,#e7eedd);--nhat:light-dark(#52604a,#a9b69d);
+--ma:light-dark(#b9d96c,#33461a);--mach:light-dark(#1b2616,#eef5e2);--troi:light-dark(#dcecf1,#17262c);
+--vach:light-dark(#c9d5bd,#33402b);--dat:light-dark(#8a6446,#6d4f38);--non:light-dark(#8cc63f,#8fc94a);--xanh:light-dark(#3f8f2f,#57a845);
+--chin:light-dark(#d79a12,#e6b23a);--nuoc:light-dark(#5fa3bd,#3f7f98);--chonchu:light-dark(#1f5c1a,#a9dc7c);--trang:light-dark(#fff,#1b2417);--do:light-dark(#a3211f,#ff8d80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nen);color:var(--chu);font:400 17px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+.k{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,.ngay{font-family:"Phudu","Be Vietnam Pro",system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--chonchu);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--do);outline-offset:2px}
+.dau{background:var(--ma);color:var(--mach);padding:22px 0 20px}
+.dau h1{font-size:clamp(20px,3.4vw,26px);font-weight:600}
+.ngay{font-size:clamp(36px,7.4vw,60px);font-weight:700;margin:6px 0 6px}
+.phu{margin:0;max-width:62ch}
+.dk{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;align-items:center}
+.vung,.buoc{display:flex;gap:0}
+.vung button,.buoc button,.buoc input{min-height:46px;border:2px solid var(--mach);background:transparent;padding:0 15px;margin-left:-2px;cursor:pointer}
+.vung button:first-child,.buoc button:first-child{margin-left:0;border-radius:6px 0 0 6px}
+.vung button:last-child,.buoc>:last-child{border-radius:0 6px 6px 0}
+.vung button[aria-pressed=true]{background:var(--mach);color:var(--ma);font-weight:600}
+.buoc input{border-radius:0 6px 6px 0;min-width:0;width:158px;padding:0 10px}
+.dong{background:var(--troi);padding:16px 0 18px}
+.dong h2{font-size:22px;font-weight:600;margin-bottom:10px}
+.thang{display:grid;border-bottom:2px solid var(--chu)}
+.thang button{min-height:44px;padding:0;border:0;background:transparent;cursor:pointer;font-size:15px}
+.thang button:hover{background:var(--trang)}
+.thang button[aria-pressed=true]{background:var(--chu);color:var(--troi);font-weight:600}
+#ruong svg{display:block;width:100%;height:auto}
+.ten{margin:12px 0 0;font-weight:500;font-size:15px}
+.chuthich{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.chuthich i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.nho{font-size:14px;color:var(--nhat);max-width:72ch}
+.viec{padding:30px 0 10px}
+.viec h2,.bang h2,.sach h2,.kothang h2{font-size:clamp(24px,3.6vw,32px);font-weight:600;margin-bottom:14px}
+.luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.nhom{border-top:2px solid var(--chu);padding:12px 0 22px}
+.nhom h3{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--chonchu)}
+.m{margin:0 0 18px}.m h4{margin:0;font-size:19px;line-height:1.35;font-weight:600}
+.m p{margin:2px 0 3px;max-width:60ch}.m .cn{font-size:14px;color:var(--nhat);margin:0}
+.trong{margin:0;color:var(--nhat);max-width:52ch}
+.cadao{background:var(--ma);color:var(--mach);padding:26px 0;margin:14px 0 30px}
+.cadao blockquote{margin:0;font-size:clamp(20px,3vw,26px);line-height:1.5;font-weight:500}
+.cadao p{margin:8px 0 0;font-size:14px}.cadao a{color:inherit}
+.kothang,.bang,.sach{padding:6px 0 30px}
+.phuluc{width:100%;border-collapse:collapse;font-size:15px}
+.phuluc th,.phuluc td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--vach);vertical-align:top}
+.phuluc td{font-variant-numeric:tabular-nums}
+.phu12{display:grid;grid-template-columns:minmax(92px,auto) repeat(12,minmax(0,1fr));gap:3px;font-size:14px;text-align:center;margin:0 0 12px}
+.phu12 b{font-weight:600;text-align:left;align-self:center}.phu12 span{padding:9px 0;min-width:0}
+.phu12 .o{background:var(--ma);color:var(--mach)}.phu12 .k0{border:1px dashed var(--nhat);color:var(--nhat)}
+details{border-top:2px solid var(--chu);padding:4px 0}summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:600;gap:10px}
+summary::before{content:"+";font-size:22px;width:16px}details[open] summary::before{content:"\2212"}summary::-webkit-details-marker{display:none}
+.sach ul{padding:0;list-style:none;margin:0 0 20px}.sach li{padding:12px 0;border-bottom:1px solid var(--vach);max-width:76ch}
+.sach li p{margin:2px 0 0;font-size:15px;color:var(--nhat)}
+@media(max-width:720px){.luoi{grid-template-columns:minmax(0,1fr)}.k{padding:0 16px}.dk{gap:10px}.vung,.buoc{width:100%}.vung button{flex:1;padding:0 6px}.buoc button{flex:1 1 auto;padding:0 8px}.buoc input{flex:1 1 132px;width:132px}
+.phuluc,.phuluc tbody{display:block}.phuluc thead{display:none}.phuluc tr{display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 0;border-bottom:1px solid var(--vach)}.phuluc td{border:0;padding:1px 8px 1px 0}.phuluc td:first-child{grid-column:1/4;font-weight:600}.phuluc td::before{content:attr(data-n);color:var(--nhat);font-weight:400}
+.phu12{grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;font-size:13px}.phu12 b{grid-column:1/13;margin-top:8px}}
+@media(prefers-reduced-motion:no-preference){.vung button,.buoc button,.thang button{transition:background-color .15s}}
+</style>
+</head>
+<body>
+<header class="dau"><div class="k">
+<h1>Lịch nhà nông xưa</h1>
+<p class="ngay" id="am" aria-live="polite">Đang tính ngày</p>
+<p class="phu" id="duong"></p>
+<div class="dk">
+<div class="vung" role="group" aria-label="Chọn miền"><button type="button" data-v="B">Miền Bắc</button><button type="button" data-v="T">Miền Trung</button><button type="button" data-v="N">Miền Nam</button></div>
+<div class="buoc" role="group" aria-label="Đổi ngày"><button type="button" id="lui" aria-label="Hôm trước">Trước</button><button type="button" id="nay">Hôm nay</button><button type="button" id="toi" aria-label="Hôm sau">Sau</button><input type="date" id="chon" aria-label="Chọn ngày dương lịch" min="1900-02-01" max="2100-12-31"></div>
+</div>
+</div></header>
+<main>
+<section class="dong"><div class="k">
+<h2 id="tieuruong"></h2>
+<div class="thang" id="thang" role="group" aria-label="Bấm để sang tháng âm khác"></div>
+<div id="ruong"></div>
+<ul class="chuthich" id="chugiai"></ul>
+<p class="nho" id="churuong"></p>
+</div></section>
+<section class="viec"><div class="k"><h2 id="tieuviec"></h2><div class="luoi" id="viec"></div></div></section>
+<section class="cadao"><div class="k"><blockquote id="cadao"></blockquote><p>Ca dao, theo <a href="https://vi.wikiquote.org/wiki/Ca_dao_Việt_Nam">Wikiquote tiếng Việt</a> (CC BY-SA). Nguồn không ghi câu này của miền nào.<span id="thangmot"></span></p></div></section>
+<section class="kothang"><div class="k"><h2 id="tieuko"></h2><p class="nho">Sách có kể nhưng không nói tháng nào, nên mình để riêng ở đây.</p><div class="luoi" id="ko"></div></div></section>
+<section class="bang"><div class="k"><h2>Sách ghi được tới đâu</h2>
+<p>Mỗi ô là số mục ghi rõ tháng mà mình đọc được cho miền đó. Ô viền đứt là tháng chưa có sách nào ghi.</p>
+<div id="phu"></div>
+<details><summary>Bảng mùa vụ miền Nam, đủ các nơi</summary><p class="nho">Tháng âm lịch, theo Gia Định thành thông chí, bản dịch Aubaret 1863, tr. 295 đến 302.</p><table class="phuluc"><thead><tr><th>Nơi và cây</th><th>Gieo, trồng</th><th>Cấy</th><th>Gặt, thu</th></tr></thead><tbody id="vu"></tbody></table></details>
+</div></section>
+<section class="sach"><div class="k"><h2>Sách đã đọc</h2><ul id="sach"></ul>
+<h2>Cách tính và chỗ chưa chắc</h2>
+<p class="phu">Ngày âm và tiết khí tính ngay trên trang theo giờ Việt Nam, bằng thuật toán của Hồ Ngọc Đức. Sách xưa ghi việc đồng theo tháng âm, gần như không ghi theo tiết khí, nên trang tra việc theo tháng âm. Tiết khí để bạn biết trời đang ở quãng nào. Năm nhuận, tháng nhuận dùng chung việc với tháng cùng số.</p>
+<p class="phu">Mỗi mục chỉ đúng cho nơi và thời cuốn sách ghi. Chuyện kiêng và chuyện nhìn trời là tục xưa, không phải lời khuyên.</p>
+</div></section>
+</main>
+<script>/* amlich.js: lịch âm Việt Nam tính tại chỗ, không cần mạng.
+ * Thuật toán của Hồ Ngọc Đức (Âm lịch Việt Nam), múi giờ UTC+7.
+ * Viết theo ES5 để chạy được cả trên trình duyệt của Kindle.
+ * Dùng chung cho trang web (window.AmLich) và test Node (module.exports).
+ * am_lich.py là bản Python của cùng thuật toán, cho bot email.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.AmLich = factory();
+}(this, function () {
+  'use strict';
+  var TZ = 7;
+  var PI = Math.PI;
+
+  function INT(d) { return Math.floor(d); }
+
+  function jdFromDate(dd, mm, yy) {
+    var a = INT((14 - mm) / 12);
+    var y = yy + 4800 - a;
+    var m = mm + 12 * a - 3;
+    var jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+    if (jd < 2299161) jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+    return jd;
+  }
+
+  function jdToDate(jd) {
+    var a, b, c;
+    if (jd > 2299160) {
+      a = jd + 32044;
+      b = INT((4 * a + 3) / 146097);
+      c = a - INT((b * 146097) / 4);
+    } else {
+      b = 0;
+      c = jd + 32082;
+    }
+    var d = INT((4 * c + 3) / 1461);
+    var e = c - INT((1461 * d) / 4);
+    var m = INT((5 * e + 2) / 153);
+    var day = e - INT((153 * m + 2) / 5) + 1;
+    var month = m + 3 - 12 * INT(m / 10);
+    var year = b * 100 + d - 4800 + INT(m / 10);
+    return [day, month, year];
+  }
+
+  // Thời điểm sóc (trăng mới) thứ k tính từ 1/1/1900, theo ngày Julius.
+  function newMoon(k) {
+    var T = k / 1236.85;
+    var T2 = T * T, T3 = T2 * T, dr = PI / 180;
+    var Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    var M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    var Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    var F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    var C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+    C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+    C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+    C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+    C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+    var deltat;
+    if (T < -11) deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
+    else deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
+    return Jd1 + C1 - deltat;
+  }
+
+  // Kinh độ mặt trời (radian, 0..2π) tại ngày Julius jdn (UT).
+  function sunLongitudeRad(jdn) {
+    var T = (jdn - 2451545.0) / 36525;
+    var T2 = T * T, dr = PI / 180;
+    var M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    var L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    var DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+    DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+    var L = (L0 + DL) * dr;
+    L = L - PI * 2 * INT(L / (PI * 2));
+    return L;
+  }
+
+  function getNewMoonDay(k, tz) { return INT(newMoon(k) + 0.5 + tz / 24); }
+  function getSunLongitude(dayNumber, tz) { return INT(sunLongitudeRad(dayNumber - 0.5 - tz / 24) / PI * 6); }
+
+  function getLunarMonth11(yy, tz) {
+    var off = jdFromDate(31, 12, yy) - 2415021;
+    var k = INT(off / 29.530588853);
+    var nm = getNewMoonDay(k, tz);
+    if (getSunLongitude(nm, tz) >= 9) nm = getNewMoonDay(k - 1, tz);
+    return nm;
+  }
+
+  function getLeapMonthOffset(a11, tz) {
+    var k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+    var last, i = 1;
+    var arc = getSunLongitude(getNewMoonDay(k + i, tz), tz);
+    do {
+      last = arc;
+      i++;
+      arc = getSunLongitude(getNewMoonDay(k + i, tz), tz);
+    } while (arc !== last && i < 14);
+    return i - 1;
+  }
+
+  // Dương lịch -> âm lịch: {day, month, year, leap, monthDays, jd}
+  function solarToLunar(dd, mm, yy, tz) {
+    if (tz === undefined) tz = TZ;
+    var dayNumber = jdFromDate(dd, mm, yy);
+    var k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+    var monthStart = getNewMoonDay(k + 1, tz);
+    if (monthStart > dayNumber) monthStart = getNewMoonDay(k, tz);
+    var a11 = getLunarMonth11(yy, tz), b11 = a11, lunarYear;
+    if (a11 >= monthStart) {
+      lunarYear = yy;
+      a11 = getLunarMonth11(yy - 1, tz);
+    } else {
+      lunarYear = yy + 1;
+      b11 = getLunarMonth11(yy + 1, tz);
+    }
+    var lunarDay = dayNumber - monthStart + 1;
+    var diff = INT((monthStart - a11) / 29);
+    var lunarLeap = false;
+    var lunarMonth = diff + 11;
+    if (b11 - a11 > 365) {
+      var leapMonthDiff = getLeapMonthOffset(a11, tz);
+      if (diff >= leapMonthDiff) {
+        lunarMonth = diff + 10;
+        if (diff === leapMonthDiff) lunarLeap = true;
+      }
+    }
+    if (lunarMonth > 12) lunarMonth = lunarMonth - 12;
+    if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+    var nextStart = getNewMoonDay(INT((monthStart - 2415021.076998695) / 29.530588853 + 0.5) + 1, tz);
+    return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap,
+             monthDays: nextStart - monthStart, jd: dayNumber };
+  }
+
+  // Âm lịch -> dương lịch: [ngày, tháng, năm], hoặc null nếu không có tháng nhuận đó.
+  function lunarToSolar(lunarDay, lunarMonth, lunarYear, lunarLeap, tz) {
+    if (tz === undefined) tz = TZ;
+    var a11, b11;
+    if (lunarMonth < 11) {
+      a11 = getLunarMonth11(lunarYear - 1, tz);
+      b11 = getLunarMonth11(lunarYear, tz);
+    } else {
+      a11 = getLunarMonth11(lunarYear, tz);
+      b11 = getLunarMonth11(lunarYear + 1, tz);
+    }
+    var k = INT(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+    var off = lunarMonth - 11;
+    if (off < 0) off += 12;
+    if (b11 - a11 > 365) {
+      var leapOff = getLeapMonthOffset(a11, tz);
+      var leapMonth = leapOff - 2;
+      if (leapMonth < 0) leapMonth += 12;
+      if (lunarLeap && lunarMonth !== leapMonth) return null;
+      if (lunarLeap || off >= leapOff) off += 1;
+    } else if (lunarLeap) {
+      return null;
+    }
+    var monthStart = getNewMoonDay(k + off, tz);
+    return jdToDate(monthStart + lunarDay - 1);
+  }
+
+  // Tháng nhuận của năm âm lịch (1..12), 0 nếu không nhuận.
+  function leapMonthOf(lunarYear, tz) {
+    for (var m = 1; m <= 12; m++) if (lunarToSolar(1, m, lunarYear, true, tz)) return m;
+    return 0;
+  }
+
+  // ----- Can chi, tiết khí, giờ hoàng đạo -----------------------------------
+  var CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+  var CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+  var THANG = ['Giêng', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Mười một', 'Chạp'];
+  var TIET_KHI = ['Xuân phân', 'Thanh minh', 'Cốc vũ', 'Lập hạ', 'Tiểu mãn', 'Mang chủng',
+    'Hạ chí', 'Tiểu thử', 'Đại thử', 'Lập thu', 'Xử thử', 'Bạch lộ',
+    'Thu phân', 'Hàn lộ', 'Sương giáng', 'Lập đông', 'Tiểu tuyết', 'Đại tuyết',
+    'Đông chí', 'Tiểu hàn', 'Đại hàn', 'Lập xuân', 'Vũ thủy', 'Kinh trập'];
+  var GIO_HD = ['110100101100', '001101001011', '110011010010', '101100110100', '001011001101', '010010110011'];
+  var THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+
+  function canChiYear(y) { return CAN[(y + 6) % 10] + ' ' + CHI[(y + 8) % 12]; }
+  function canChiMonth(m, y) { return CAN[(y * 12 + m + 3) % 10] + ' ' + CHI[(m + 1) % 12]; }
+  function canChiDay(jd) { return CAN[(jd + 9) % 10] + ' ' + CHI[(jd + 1) % 12]; }
+  function weekday(jd) { return (jd + 1) % 7; } // 0 = Chủ nhật
+
+  // Tiết khí của ngày (chỉ số trong TIET_KHI), tính lúc hết ngày (24 giờ giờ VN),
+  // nên ngày có thời khắc giao tiết là ngày bắt đầu tiết đó.
+  function tietKhiIndex(jd, tz) {
+    if (tz === undefined) tz = TZ;
+    return INT(sunLongitudeRad(jd + 0.5 - tz / 24) / PI * 12);
+  }
+  // Ngày bắt đầu tiết khí: tiết của hôm nay khác hôm qua.
+  function tietKhiStarts(jd, tz) { return tietKhiIndex(jd, tz) !== tietKhiIndex(jd - 1, tz); }
+
+  function gioHoangDao(jd) {
+    var bits = GIO_HD[((jd + 1) % 12) % 6], out = [];
+    for (var i = 0; i < 12; i++) {
+      if (bits.charAt(i) === '1') {
+        var from = (i * 2 + 23) % 24, to = (i * 2 + 1) % 24;
+        out.push({ chi: CHI[i], from: from, to: to });
+      }
+    }
+    return out;
+  }
+
+  function monthName(m, leap) { return 'tháng ' + THANG[m - 1] + (leap ? ' nhuận' : ''); }
+  function dayName(d) { return d === 15 ? 'Rằm' : (d <= 10 ? 'mùng ' + d : String(d)); }
+
+  // ----- Ngày lễ --------------------------------------------------------------
+  // off: ngày nghỉ lễ chính thức. major: báo trước sớm hơn trong email.
+  var SOLAR_HOLIDAYS = [
+    [1, 1, 'Tết Dương lịch', true],
+    [3, 2, 'Ngày thành lập Đảng Cộng sản Việt Nam', false],
+    [14, 2, 'Lễ Tình nhân', false],
+    [8, 3, 'Quốc tế Phụ nữ', false],
+    [30, 4, 'Ngày Giải phóng miền Nam', true],
+    [1, 5, 'Quốc tế Lao động', true],
+    [19, 5, 'Ngày sinh Chủ tịch Hồ Chí Minh', false],
+    [1, 6, 'Quốc tế Thiếu nhi', false],
+    [28, 6, 'Ngày Gia đình Việt Nam', false],
+    [27, 7, 'Ngày Thương binh Liệt sĩ', false],
+    [2, 9, 'Quốc khánh', true],
+    [10, 10, 'Ngày Giải phóng Thủ đô', false],
+    [20, 10, 'Ngày Phụ nữ Việt Nam', false],
+    [20, 11, 'Ngày Nhà giáo Việt Nam', false],
+    [22, 12, 'Ngày thành lập Quân đội Nhân dân', false],
+    [24, 12, 'Đêm Giáng sinh', false],
+    [25, 12, 'Lễ Giáng sinh', false]
+  ];
+  // [ngày, tháng âm, tên, nghỉ lễ, quan trọng]
+  var LUNAR_HOLIDAYS = [
+    [1, 1, 'Tết Nguyên đán (mùng 1)', true, true],
+    [2, 1, 'Tết Nguyên đán (mùng 2)', true, false],
+    [3, 1, 'Tết Nguyên đán (mùng 3)', true, false],
+    [15, 1, 'Tết Nguyên tiêu (Rằm tháng Giêng)', false, true],
+    [3, 3, 'Tết Hàn thực', false, false],
+    [10, 3, 'Giỗ tổ Hùng Vương', true, true],
+    [15, 4, 'Lễ Phật đản', false, false],
+    [5, 5, 'Tết Đoan ngọ', false, true],
+    [15, 7, 'Lễ Vu Lan', false, true],
+    [15, 8, 'Tết Trung thu', false, true],
+    [23, 12, 'Ông Công Ông Táo về trời', false, true]
+  ];
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function isoFromJd(jd) { var d = jdToDate(jd); return d[2] + '-' + pad(d[1]) + '-' + pad(d[0]); }
+
+  // Ngày giỗ, ngày riêng: {name, day, month} theo âm lịch (tháng thường).
+  // Tháng thiếu (29 ngày) thì ngày 30 tính vào ngày 29.
+  function personalOn(info, personal) {
+    var out = [];
+    if (!personal || info.leap) return out;
+    for (var i = 0; i < personal.length; i++) {
+      var p = personal[i];
+      var want = Math.min(p.day, info.monthDays);
+      if (p.month === info.month && want === info.day) {
+        out.push({ name: p.name, kind: 'personal', off: false, major: true });
+      }
+    }
+    return out;
+  }
+
+  // Mọi sự kiện của một ngày dương lịch: ngày lễ, rằm, mùng một, tiết khí, ngày riêng.
+  function eventsOn(dd, mm, yy, personal) {
+    var info = solarToLunar(dd, mm, yy);
+    var ev = [], i;
+    for (i = 0; i < SOLAR_HOLIDAYS.length; i++) {
+      var s = SOLAR_HOLIDAYS[i];
+      if (s[0] === dd && s[1] === mm) ev.push({ name: s[2], kind: 'solar', off: s[3], major: s[3] });
+    }
+    if (!info.leap) {
+      for (i = 0; i < LUNAR_HOLIDAYS.length; i++) {
+        var l = LUNAR_HOLIDAYS[i];
+        if (l[0] === info.day && l[1] === info.month) ev.push({ name: l[2], kind: 'lunar', off: l[3], major: l[4] });
+      }
+    }
+    var tomorrow = solarToLunarJd(info.jd + 1);
+    if (tomorrow.day === 1 && tomorrow.month === 1 && !tomorrow.leap) {
+      ev.push({ name: 'Giao thừa (Tất niên)', kind: 'lunar', off: true, major: true });
+    }
+    if (tietKhiStarts(info.jd) && tietKhiIndex(info.jd) === 1) {
+      ev.push({ name: 'Tết Thanh minh', kind: 'lunar', off: false, major: false });
+    }
+    ev = ev.concat(personalOn(info, personal));
+    var hasNamed = ev.length > 0;
+    if (info.day === 1) ev.push({ name: 'Mùng một ' + monthName(info.month, info.leap), kind: 'moon', off: false, major: false, quiet: hasNamed });
+    if (info.day === 15) ev.push({ name: 'Rằm ' + monthName(info.month, info.leap), kind: 'moon', off: false, major: false, quiet: hasNamed });
+    return ev;
+  }
+
+  function solarToLunarJd(jd) { var d = jdToDate(jd); return solarToLunar(d[0], d[1], d[2]); }
+
+  // Đầy đủ thông tin một ngày, cho trang chi tiết.
+  function dayInfo(dd, mm, yy, personal) {
+    var l = solarToLunar(dd, mm, yy);
+    var tk = tietKhiIndex(l.jd);
+    return {
+      solar: [dd, mm, yy], iso: isoFromJd(l.jd), jd: l.jd, weekday: THU[weekday(l.jd)],
+      lunar: l, lunarText: dayName(l.day) + ' ' + monthName(l.month, l.leap) + ' năm ' + canChiYear(l.year),
+      canChi: { day: canChiDay(l.jd), month: l.leap ? canChiMonth(l.month, l.year) + ' (nhuận)' : canChiMonth(l.month, l.year), year: canChiYear(l.year) },
+      tietKhi: TIET_KHI[tk], tietKhiStart: tietKhiStarts(l.jd),
+      gioHoangDao: gioHoangDao(l.jd),
+      events: eventsOn(dd, mm, yy, personal)
+    };
+  }
+
+  function daysInMonth(m, y) { return jdFromDate(1, m === 12 ? 1 : m + 1, m === 12 ? y + 1 : y) - jdFromDate(1, m, y); }
+
+  // Lưới tháng (tuần bắt đầu thứ hai): mảng các tuần, mỗi tuần 7 ô (null là ô trống).
+  function monthGrid(m, y, personal) {
+    var first = jdFromDate(1, m, y);
+    var lead = (weekday(first) + 6) % 7;
+    var n = daysInMonth(m, y), cells = [], i;
+    for (i = 0; i < lead; i++) cells.push(null);
+    for (i = 1; i <= n; i++) {
+      var l = solarToLunar(i, m, y);
+      cells.push({ day: i, lunar: l, events: eventsOn(i, m, y, personal), weekday: weekday(l.jd) });
+    }
+    while (cells.length % 7) cells.push(null);
+    var weeks = [];
+    for (i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+    return weeks;
+  }
+
+  // Các ngày có sự kiện từ ngày dd/mm/yy trở đi, trong days ngày.
+  function upcoming(dd, mm, yy, days, personal) {
+    var start = jdFromDate(dd, mm, yy), out = [];
+    for (var jd = start; jd < start + days; jd++) {
+      var d = jdToDate(jd);
+      var ev = eventsOn(d[0], d[1], d[2], personal);
+      if (ev.length) out.push({ solar: d, iso: isoFromJd(jd), inDays: jd - start, lunar: solarToLunarJd(jd), events: ev });
+    }
+    return out;
+  }
+
+  function nextTet(dd, mm, yy) {
+    var l = solarToLunar(dd, mm, yy);
+    var t = lunarToSolar(1, 1, l.year + 1, false);
+    return { solar: t, inDays: jdFromDate(t[0], t[1], t[2]) - l.jd, year: l.year + 1, canChi: canChiYear(l.year + 1) };
+  }
+
+  return {
+    TZ: TZ, CAN: CAN, CHI: CHI, THANG: THANG, TIET_KHI: TIET_KHI, THU: THU,
+    SOLAR_HOLIDAYS: SOLAR_HOLIDAYS, LUNAR_HOLIDAYS: LUNAR_HOLIDAYS,
+    jdFromDate: jdFromDate, jdToDate: jdToDate,
+    solarToLunar: solarToLunar, lunarToSolar: lunarToSolar, leapMonthOf: leapMonthOf,
+    canChiYear: canChiYear, canChiMonth: canChiMonth, canChiDay: canChiDay, weekday: weekday,
+    tietKhiIndex: tietKhiIndex, tietKhiStarts: tietKhiStarts, gioHoangDao: gioHoangDao,
+    monthName: monthName, dayName: dayName, eventsOn: eventsOn, dayInfo: dayInfo,
+    daysInMonth: daysInMonth, monthGrid: monthGrid, upcoming: upcoming, nextTet: nextTet,
+    isoFromJd: isoFromJd
+  };
+}));
+</script>
+<script>{
+const D={"nguon":{"pkb":{"ten":"Phan Kế Bính, Việt Nam phong tục","nam":"1915","ngan":"Phan Kế Bính 1915","url":"https://vi.wikisource.org/wiki/Việt_Nam_phong_tục","vung":"miền Bắc","ghi":"Bản số hoá trên Wikisource tiếng Việt, đã hết bản quyền. Đọc các mục Tứ thời tiết lạp, Việc tế tự, Nghề làm ruộng, Nuôi tằm, Chiêm nghiệm, Kiêng kỵ. Số trang là số trang của bản scan."},"sil":{"ten":"J. Silvestre (in lại), L’empire d’Annam et le peuple annamite","nam":"1889","ngan":"Silvestre 1889","url":"https://archive.org/details/lempiredannamet00silvgoog","vung":"chủ yếu miền Bắc","ghi":"Tập ghi chép không đề tên tác giả, viết xong khoảng năm 1858, nhiều phần do các giáo sĩ sống lâu ở Đàng Ngoài kể lại. Đọc trang 9 đến 85."},"aub":{"ten":"G. Aubaret (dịch), Gia-dinh-thung-chi, Histoire et description de la Basse Cochinchine","nam":"1863","ngan":"Gia Định thành thông chí, bản Aubaret 1863","url":"https://archive.org/details/histoireetdescr00cologoog","vung":"miền Nam","ghi":"Bản dịch tiếng Pháp cuốn Gia Định thành thông chí của Trịnh Hoài Đức, viết khoảng năm 1820. Đọc phần phong tục (tr. 75 đến 88) và phần sản vật (tr. 292 đến 302). Mình đọc qua bản dịch, chưa đối chiếu bản chữ Hán."},"cad":{"ten":"L. Cadière, Croyances et dictons populaires de la vallée du Nguồn Sơn","nam":"1901","ngan":"Cadière 1901","url":"https://www.persee.fr/doc/befeo_0336-1519_1901_num_1_1_1017","vung":"Quảng Bình","ghi":"Bài khảo tục ngữ và tín ngưỡng ở thung lũng Nguồn Sơn, sông Gianh. Chính tác giả dặn đừng lấy tục của một thung lũng gán cho cả nước."},"lou":{"ten":"J. de Loureiro, Flora Cochinchinensis, tập I","nam":"1790","ngan":"Loureiro 1790","url":"https://archive.org/details/floracochinchine11790lour","vung":"Đàng Trong","ghi":"Sách cây cỏ viết bằng tiếng Latinh của một giáo sĩ sống 36 năm ở Đàng Trong. Đọc mục cây lúa, trang 214 và 215."},"lan":{"ten":"J.-L. de Lanessan, L’Indo-Chine française","nam":"1889","ngan":"Lanessan 1889","url":"https://archive.org/details/lindochinefrana01lanegoog","vung":"cả ba miền, ít chi tiết","ghi":"Đọc phần nông nghiệp, trang 265 đến 287."},"nic":{"ten":"P. Nicolas (chủ biên), Notices sur l’Indo-Chine","nam":"1900","ngan":"Nicolas 1900","url":"https://archive.org/details/noticessurlindoc00nico","vung":"Trung Kỳ","ghi":"Chỉ dùng đoạn nói về khí hậu Trung Kỳ, trang 36."},"cd":{"ten":"Ca dao Việt Nam, Wikiquote tiếng Việt","nam":"","ngan":"Wikiquote tiếng Việt","url":"https://vi.wikiquote.org/wiki/Ca_dao_Việt_Nam","vung":"không ghi vùng","ghi":"Lời ca dao dùng lại theo giấy phép CC BY-SA. Trang nguồn không cho biết câu nào của vùng nào."}},"muc":[{"v":"B","l":"dong","th":[5,6],"t":"Cày cấy vụ mùa","c":"Ruộng vụ mùa cày bừa rồi cấy trong tháng năm, tháng sáu. Có ruộng làm được hai vụ, có ruộng chỉ một, vụ còn lại để trồng màu.","n":"pkb","tr":"285–288"},{"v":"B","l":"dong","th":[8,9],"t":"Gặt vụ mùa","c":"Lúa cấy từ tháng năm, tháng sáu giờ chín, gặt trong tháng tám và tháng chín.","n":"pkb","tr":"285–288"},{"v":"B","l":"dong","th":[10],"t":"Gặt vụ tháng mười","c":"Sách viết năm 1858 xếp vụ gặt thứ hai trong năm vào tháng mười, thường ở những chân ruộng cao. Phan Kế Bính lại ghi vụ mùa gặt tháng tám, tháng chín, nên có lẽ mỗi nơi sớm muộn khác nhau.","n":"sil","tr":"50, 71"},{"v":"B","l":"dong","th":[11,12],"t":"Cày cấy vụ chiêm","c":"Vụ chiêm cày cấy từ tháng mười một sang tháng chạp. Trời rét, người làm ruộng vẫn phải dầm chân dưới nước.","n":"pkb","tr":"285–288"},{"v":"B","l":"dong","th":[12],"t":"Nước rút là cấy ngay","c":"Đồng thấp ngập từ cuối tháng sáu, đến cuối tháng chạp nước mới rút. Nước vừa xuống, người ta bừa lớp bùn cỏ rồi cấy luôn mạ gieo sẵn, cao chừng hai ba mươi phân.","n":"sil","tr":"45–49, 71–72","noi":"Đồng thấp ngập nước"},{"v":"B","l":"dong","th":[4,5],"t":"Gặt lúa chiêm","c":"Lúa cấy từ cuối năm trước chín vào tháng tư, tháng năm. Cả hai cuốn sách đều ghi vụ gặt tháng năm.","n":"pkb","tr":"285–288"},{"v":"B","l":"dong","kt":true,"t":"Lễ hạ điền","c":"Trước ngày đầu xuống ruộng, làng làm lễ rồi nhờ một cụ phúc hậu, vợ chồng song toàn, cấy trước mấy nắm mạ. Sau đó cả xã mới cấy.","n":"pkb","tr":"84–85"},{"v":"B","l":"an","th":[10,11],"t":"Mùa rươi","c":"Bãi bùn ven biển tháng mười, tháng mười một có rươi, con to bằng ngón út. Người ta đem làm chả, cho thật nhiều gia vị.","n":"sil","tr":"62","noi":"Ven biển"},{"v":"B","l":"an","th":[6,7,8,9],"t":"Cá vào bờ, làm mắm","c":"Từ tháng sáu đến tháng chín, cá trích và nhiều loại cá nhỏ kéo vào gần bờ. Cá to phơi khô hoặc nướng để dành, cá nhỏ muối làm nước mắm.","n":"sil","tr":"63–64","noi":"Ven biển"},{"v":"B","l":"dong","th":[7,8,9,10,11],"t":"Đồng thấp ngập nước","c":"Vùng đồng thấp ngập từ cuối tháng sáu tới tháng chạp. Nhà đắp nền cao, đi lại bằng thuyền nan chống sào. Đê núng thì làng đánh trống cái gọi người ra đắp.","n":"sil","tr":"45–49","noi":"Đồng thấp ngập nước"},{"v":"B","l":"an","qn":true,"t":"Cơm với tương, cà, rau muống","c":"Bữa thường quanh năm là cơm gạo đỏ, tương, cà, rau muống luộc. Canh tôm nấu bầu hay canh cua khoai sọ đã là sang. Thịt cá để dành ngày giỗ, ngày Tết.","n":"pkb","tr":"285–288"},{"v":"B","l":"le","ng":[1,1,3],"t":"Tết Nguyên đán","c":"Cỗ Tết có bánh chưng, cá kho, giò, chả, dưa hành. Ngày mồng một có tục xông đất.","n":"pkb","tr":"41–54"},{"v":"B","l":"an","ng":[1,1,1],"t":"Cam biếu mồng một","c":"Cam là thứ quả đem biếu ngày mồng một. Muốn giữ cam lâu thì bôi vôi vào chỗ cuống.","n":"sil","tr":"82"},{"v":"B","l":"kieng","ng":[1,1,3],"t":"Kiêng quét nhà, kiêng đổ rác","c":"Rác vun vào một xó, ba hôm sau, khi đã làm lễ động thổ, mới đem đổ. Chưa động thổ thì cũng kiêng đào đất và giã chày cối.","n":"pkb","tr":"41–54, 361–365"},{"v":"B","l":"kieng","ng":[1,1,3],"t":"Kiêng đòi nợ, kiêng áo chàm xám","c":"Đầu năm giữ lời ăn tiếng nói, không đòi nợ nhau, không mặc đồ màu chàm xám. Sách chỉ ghi “đầu năm”, không nói rõ mấy ngày.","n":"pkb","tr":"361–365","doan":true},{"v":"B","l":"kieng","mot":true,"t":"Mồng một kiêng đòi nợ","c":"Ngày mồng một mỗi tháng, người ta tránh đi đòi nợ.","n":"pkb","tr":"361–365"},{"v":"B","l":"le","ng":[1,4,4],"t":"Hoá vàng","c":"Nhiều nhà hoá vàng tiễn ông bà vào mồng bốn, có nhà để đến mồng bảy.","n":"pkb","tr":"41–54"},{"v":"B","l":"dong","ng":[1,2,6],"t":"Chọn ngày động thổ","c":"Từ mồng hai, mỗi nhà chọn ngày tốt để mở hàng, mở việc. Nhà quê thì chọn ngày động thổ rồi mới cuốc cày trở lại.","n":"pkb","tr":"41–54"},{"v":"B","l":"le","ng":[1,7,7],"t":"Hạ nêu, khai hạ","c":"Cây nêu dựng từ cuối năm được hạ xuống.","n":"pkb","tr":"41–54"},{"v":"B","l":"le","th":[1],"t":"Tháng hội hè","c":"Ra giêng là mùa hội hè của các làng.","n":"pkb","tr":"41–54"},{"v":"B","l":"an","ng":[3,3,3],"t":"Bánh trôi, bánh chay","c":"Mồng ba tháng ba, tết Hàn thực, nhà nhà làm bánh trôi bánh chay cúng rồi ăn.","n":"pkb","tr":"41–54"},{"v":"B","l":"le","tk":1,"t":"Tảo mộ tiết Thanh minh","c":"Sang tiết Thanh minh, con cháu ra đồng dọn cỏ, đắp lại mồ mả ông bà.","n":"pkb","tr":"41–54"},{"v":"B","l":"kieng","th":[4,5,6],"t":"Ba tháng hè kiêng cưới","c":"Mùa hè người ta tránh làm đám cưới.","n":"pkb","tr":"361–365"},{"v":"B","l":"an","ng":[5,5,5],"t":"Giết sâu bọ","c":"Sáng mồng năm ăn rượu nếp, trứng luộc, kê, bánh đa cùng đào, mận, muỗm, dưa hấu, tin rằng giết được sâu bọ trong người.","n":"pkb","tr":"41–54"},{"v":"B","l":"dong","ng":[5,5,5],"t":"Hái lá mồng năm","c":"Đúng trưa đi hái ích mẫu, cối xay, lá muỗm, lá vối đem phơi khô để uống dần. Ngải cứu thì treo trước cửa.","n":"pkb","tr":"41–54"},{"v":"B","l":"troi","ng":[5,5,5],"t":"Mồng năm có mưa, lắm sâu","c":"Người ta tin tết Đoan ngọ mà mưa thì năm ấy cây cối nhiều sâu.","n":"pkb","tr":"353"},{"v":"B","l":"le","ng":[7,15,15],"t":"Rằm tháng bảy","c":"Tết Trung nguyên, cúng và đốt vàng mã cho người đã khuất.","n":"pkb","tr":"41–54"},{"v":"B","l":"le","ng":[8,15,15],"t":"Trung thu","c":"Bày cỗ, bánh mặt trăng cho trẻ con. Trai gái hát trống quân.","n":"pkb","tr":"41–54"},{"v":"B","l":"troi","ng":[8,15,15],"t":"Trăng rằm tháng tám","c":"Trăng mờ thì lo lúa kém, trăng sáng vừa thì mong được vụ chiêm.","n":"pkb","tr":"353"},{"v":"B","l":"troi","ng":[9,9,9],"t":"Mồng chín tháng chín ngóng mưa","c":"“Mồng chín tháng chín có mưa, mẹ con đi sớm về trưa mặc lòng. Mồng chín tháng chín không mưa, mẹ con bán cả cày bừa mà ăn.”","n":"pkb","tr":"288"},{"v":"B","l":"an","ng":[10,10,10],"t":"Bánh dầy, chè kho mừng gặt xong","c":"Tết Trùng thập, vùng phủ Hoài làm bánh dầy và nấu chè kho.","n":"pkb","tr":"41–54","noi":"Phủ Hoài"},{"v":"B","l":"le","ng":[10,21,21],"t":"Cúng tiên nông","c":"Ở Thanh Trì, gặt hái xong xuôi người ta ăn tết và cúng thần dạy làm ruộng vào ngày hai mươi mốt.","n":"pkb","tr":"41–54","noi":"Thanh Trì"},{"v":"B","l":"kieng","th":[12],"t":"Cuối năm kiêng làm nhà","c":"Năm cùng tháng tận, người ta tránh dựng nhà, trổ cửa và tránh cả việc vui mừng.","n":"pkb","tr":"361–365"},{"v":"B","l":"le","ng":[12,15,29],"t":"Sắm Tết","c":"Từ trước Tết nửa tháng đã lo sắm sửa. Sân nhà dựng nêu, rắc vôi vẽ cung nỏ.","n":"pkb","tr":"41–54"},{"v":"B","l":"le","ng":[12,23,23],"t":"Cúng ông Táo","c":"Tiễn Táo quân về trời, có cá chép để cưỡi.","n":"pkb","tr":"41–54"},{"v":"B","l":"le","cuoi":true,"t":"Đêm trừ tịch","c":"Đêm cuối năm, cúng giao thừa đón năm mới.","n":"pkb","tr":"41–54"},{"v":"B","l":"troi","cuoi":true,"t":"Trời đêm ba mươi","c":"Đêm trừ tịch trời sáng thì tin được mùa đậu trắng, trời tối thì được mùa đậu đen.","n":"pkb","tr":"353"},{"v":"B","l":"dong","kt":true,"t":"Đàn bà cấy, đàn ông chỉ hàng","c":"Một người đàn ông đi giật lùi, tay cầm hai que chỉ chỗ. Hai người đàn bà theo hai bên, mỗi khóm cắm năm sáu dảnh mạ.","n":"sil","tr":"72"},{"v":"B","l":"dong","kt":true,"t":"Một vụ cà giữa hai vụ lúa","c":"Ruộng hai vụ có nơi còn kịp trồng chen một lứa cà. Cà đem muối, hoặc ngâm mật.","n":"sil","tr":"78–79"},{"v":"B","l":"dong","kt":true,"t":"Nuôi tằm","c":"Một lứa tằm từ hai mươi tư ngày đến một tháng. Người nuôi giữ tằm khỏi hơi người chết và che gió tây những chiều nóng.","n":"pkb","tr":"288–292"},{"v":"B","l":"troi","kt":true,"t":"Chuồn chuồn ra đàn, kiến leo cây","c":"Chuồn chuồn bay thành đàn thì sắp bão. Kiến tha trứng leo cây thì nước to. Nhãn, muỗm được mùa cũng là điềm nước lớn.","n":"pkb","tr":"353"},{"v":"T","l":"dong","th":[5],"t":"Gặt tháng năm","c":"Chuyện kể ở Quảng Bình nhắc tới “vụ gặt tháng năm” là lúc hết cảnh đói giáp hạt. Tới mùa lúa chín thì tu hú kêu. Tiếng chèo bẻo người ta nghe thành “tràng sưa, trẹt rách”, nghĩa là sàng thưa, nia rách.","n":"cad","tr":"196–197","noi":"Quảng Bình"},{"v":"T","l":"kieng","th":[5],"t":"Bê đẻ tháng năm","c":"Câu tục ngữ ở đây bảo bê đẻ tháng năm không nên nuôi, chỉ đáng đem làm thịt.","n":"cad","tr":"186","noi":"Quảng Bình"},{"v":"T","l":"troi","dg":[6,7,8],"t":"Mùa nóng","c":"Ba tháng sáu, bảy, tám dương lịch nóng nhất, đêm cũng khó ngủ.","n":"nic","tr":"36","noi":"Trung Kỳ"},{"v":"T","l":"troi","dg":[9,10,11,12],"t":"Mùa mưa","c":"Mưa kéo dài từ tháng chín đến tháng mười hai dương lịch.","n":"nic","tr":"36","noi":"Trung Kỳ"},{"v":"T","l":"dong","dg":[11,12],"t":"Lụt về, phù sa về","c":"Sách nhắc lời Đắc Lộ hồi thế kỷ 17: tháng mười một, tháng mười hai dương lịch nước lên theo lệ, có năm ba trận, để lại phù sa. Lúc ấy đi lại bằng thuyền. Người chép năm 1858 thấy lụt đã nhỏ hơn thời Đắc Lộ.","n":"sil","tr":"38","noi":"Từ Quảng Bình tới Bình Thuận"},{"v":"T","l":"dong","kt":true,"t":"Mỗi năm hai vụ","c":"Bình Định và Quảng Nam làm hai vụ một năm mà gạo chỉ đủ ăn sáu bảy tháng.","n":"lan","tr":"276","noi":"Bình Định, Quảng Nam"},{"v":"T","l":"dong","kt":true,"t":"Lúa chính mùa và lúa tháng tám","c":"Giống “chính mùa” cấy xong sáu đến tám tháng mới gặt, gặp hạn hay nước mặn thì héo. Giống “tháng tám” chỉ bốn tháng là gặt, chịu được nước mặn. Trên núi có lúa rẫy, ngập lâu thì thối. Sách không ghi gieo cấy tháng nào.","n":"lou","tr":"214–215","noi":"Đàng Trong"},{"v":"T","l":"dong","kt":true,"t":"Nhìn hoa sim đoán lúa","c":"“Khi sim có bồ bồ thì ló có đòng đòng, khi sim có bông bông thì ló cong đuôi chuột.” Sim ra nụ là lúa làm đòng, sim nở là bông lúa đã uốn câu. “Ló” là tiếng Quảng Bình gọi lúa.","n":"cad","tr":"200","noi":"Quảng Bình"},{"v":"T","l":"kieng","kt":true,"t":"Lúa trổ, kiêng gánh tranh qua ruộng","c":"Lúa đang trổ thì không cho người gánh cỏ tranh đi ngang, sợ bông lúa bắt chước tranh, dựng đứng và lép hạt.","n":"cad","tr":"200","noi":"Quảng Bình"},{"v":"T","l":"le","kt":true,"t":"Hạn thì chèo thuyền vào Phong Nha","c":"Trời hạn, các làng lần lượt chèo thuyền tới cửa động Phong Nha, dâng xôi rượu, vừa chèo vừa hô xin mưa.","n":"cad","tr":"204–205","noi":"Quảng Bình"},{"v":"T","l":"an","kt":true,"t":"Bông bồ bồ nấu tép khô","c":"Món được khen ngon tới mức người chết cũng muốn trở dậy ăn. Lúc kém gạo thì đào khoai mài trên rú, bùi nhưng khó đào.","n":"cad","tr":"201–202","noi":"Quảng Bình"},{"v":"N","l":"an","qn":true,"t":"Ngày ba bữa cơm","c":"Người Gia Định ăn ba bữa đều là cơm, ít khi ăn cháo, thích đồ mặn và mắm.","n":"aub","tr":"86","noi":"Gia Định"},{"v":"N","l":"le","th":[12],"t":"Thăm mả cuối năm","c":"Tháng chạp ra dọn sửa mồ mả ông bà. Người Hoa ở đây thì làm việc ấy vào tháng ba.","n":"aub","tr":"75–84","noi":"Gia Định"},{"v":"N","l":"le","ng":[12,28,30],"t":"Nậu sắc bùa","c":"Từ đêm hai mươi tám, từng tốp người gọi là Nậu sắc bùa đi tới từng nhà, liền ba đêm.","n":"aub","tr":"75–84","noi":"Gia Định"},{"v":"N","l":"le","cuoi":true,"t":"Dựng nêu","c":"Đêm cuối năm dựng nêu trước nhà, treo giỏ tre đựng trầu, cau, vôi.","n":"aub","tr":"75–84","noi":"Gia Định"},{"v":"N","l":"le","ng":[1,1,3],"t":"Cúng ông bà ngày hai bữa","c":"Mồng một tới mồng ba dọn cơm cúng ngày hai bữa rồi đưa ông bà, có nhà để tới mồng năm, mồng bảy. Mía bày cúng để nguyên cây. Con nít người lớn chơi đu.","n":"aub","tr":"75–84","noi":"Gia Định"},{"v":"N","l":"kieng","ng":[1,1,7],"t":"Nêu còn dựng, không được đòi nợ","c":"Từ lúc dựng nêu tới mồng bảy, chủ nợ không được hỏi nợ.","n":"aub","tr":"75–84","noi":"Gia Định"},{"v":"N","l":"le","ng":[1,7,7],"t":"Hạ nêu","c":"Mồng bảy hạ cây nêu dựng từ đêm cuối năm. Từ đây chủ nợ lại được hỏi nợ.","n":"aub","tr":"75–84","noi":"Gia Định"},{"v":"N","l":"le","th":[1,8,9],"t":"Cúng đình","c":"Mỗi làng một lệ: nơi cúng tháng giêng, nơi cúng tháng tám, tháng chín, nơi lại cúng mùa đông.","n":"aub","tr":"75–84","noi":"Gia Định"},{"v":"N","l":"le","ng":[5,5,5],"t":"Mồng năm tháng năm","c":"Sách chỉ ghi là làm theo lệ người Hoa, không tả món ăn.","n":"aub","tr":"81","noi":"Gia Định"},{"v":"N","l":"le","ng":[8,15,15],"t":"Rằm tháng tám","c":"Sách chỉ ghi là làm theo lệ người Hoa, không tả thêm.","n":"aub","tr":"81","noi":"Gia Định"},{"v":"N","l":"dong","kt":true,"t":"Ruộng gò phải đốt cỏ","c":"Ruộng gò phát cỏ, đốt lấy tro, chờ mưa ngấm mới gieo. Làm ba tới năm năm thì bỏ hoá cho đất nghỉ.","n":"aub","tr":"292–294"},{"v":"N","l":"dong","kt":true,"t":"Ruộng thấp chờ mưa lớn","c":"Mùa khô đất nứt nẻ, phải đợi mưa lớn và có trâu thật khoẻ mới cày nổi.","n":"aub","tr":"292–294"},{"v":"N","l":"dong","kt":true,"t":"Ruộng rạch khỏi cày","c":"Đất ven rạch vùng Vĩnh Thanh chỉ dọn cỏ rồi cấy. Một hộc giống có khi gặt ba trăm hộc.","n":"aub","tr":"292–294","noi":"Vĩnh Thanh"}],"vu":[{"noi":"Phiên An","cay":"Lúa sớm","g":[4,4],"c":[6,6],"h":[10,10]},{"noi":"Phiên An","cay":"Lúa muộn","g":[5,5],"c":[7,7],"h":[11,11]},{"noi":"Biên Hòa","cay":"Lúa sớm","g":[5,5],"c":[6,6],"h":[9,9]},{"noi":"Biên Hòa","cay":"Lúa muộn","g":[6,6],"c":[7,7],"h":[11,11]},{"noi":"Vĩnh Thanh: Vĩnh An","cay":"Lúa ruộng nước","g":[6,6],"c":[8,8],"h":[12,12]},{"noi":"Vĩnh Thanh: Vĩnh Bình, Vĩnh Định, Tân An","cay":"Lúa ruộng nước","g":[6,6],"c":[8,8],"h":[13,13]},{"noi":"Định Tường: Kiến Đăng","cay":"Lúa","g":[6,7],"c":[8,9],"h":[13,14]},{"noi":"Định Tường: Kiến Hưng","cay":"Lúa sớm","g":[4,5],"c":[6,7],"h":[8,9]},{"noi":"Định Tường: Kiến Hưng","cay":"Lúa muộn","g":[5,6],"c":[8,9],"h":[12,13]},{"noi":"Định Tường: Kiến Hòa","cay":"Lúa sớm","g":[4,5],"c":[6,7],"h":[10,11]},{"noi":"Định Tường: Kiến Hòa","cay":"Lúa muộn","g":[5,6],"c":[7,8],"h":[12,13]},{"noi":"Hà Tiên: Kiên Giang","cay":"Lúa sớm","g":[4,4],"c":[6,6],"h":[9,9]},{"noi":"Hà Tiên: Long Xuyên (Cà Mau)","cay":"Lúa muộn","g":[5,5],"c":[8,8],"h":[11,11]},{"noi":"Phiên An","cay":"Đậu","g":[6,6],"h":[7,7]},{"noi":"Phiên An","cay":"Bắp","g":[4,4],"h":[7,7]},{"noi":"Phiên An","cay":"Khoai lang","g":[4,4],"h":[6,6]},{"noi":"Phiên An","cay":"Khoai củ","g":[4,4],"h":[10,10]},{"noi":"Phiên An","cay":"Đậu phộng","g":[4,4],"h":[11,11]},{"noi":"Phiên An","cay":"Bầu bí","g":[4,4],"h":[5,5]},{"noi":"Phiên An","cay":"Mía","g":[1,1],"h":[12,12]},{"noi":"Phiên An: Cửu An","cay":"Dưa hấu","g":[10,10],"h":[12,12]},{"noi":"Biên Hòa","cay":"Đậu","g":[4,4],"h":[6,6]},{"noi":"Biên Hòa","cay":"Bắp","g":[4,4],"h":[7,7]},{"noi":"Biên Hòa: Phước An","cay":"Bắp","g":[5,5],"h":[8,8]},{"noi":"Biên Hòa","cay":"Đậu phộng","g":[4,4],"h":[12,12]},{"noi":"Biên Hòa: Long Thành","cay":"Khoai lang","g":[7,7],"h":[10,10]},{"noi":"Biên Hòa: Phước An","cay":"Dưa hấu","g":[10,10],"h":[12,12]},{"noi":"Biên Hòa","cay":"Mía","g":[1,1],"h":[12,12]},{"noi":"Vĩnh Thanh","cay":"Khoai củ","g":[4,4],"h":[10,10]},{"noi":"Vĩnh Thanh","cay":"Đậu","g":[4,4],"h":[6,7]},{"noi":"Vĩnh Thanh","cay":"Bắp","g":[4,4],"h":[7,7]},{"noi":"Vĩnh Thanh","cay":"Khoai lang","g":[4,4],"h":[7,8]},{"noi":"Vĩnh Thanh","cay":"Mía","g":[1,1],"h":[9,9]},{"noi":"Định Tường","cay":"Bắp","g":[4,4],"h":[7,7]},{"noi":"Định Tường","cay":"Khoai lang","g":[4,4],"h":[6,6]},{"noi":"Định Tường","cay":"Khoai củ","g":[4,4],"h":[11,11]},{"noi":"Định Tường","cay":"Đậu","g":[6,6],"h":[7,7]},{"noi":"Định Tường","cay":"Dưa hấu","g":[10,10],"h":[12,12]},{"noi":"Định Tường","cay":"Mía","g":[12,12],"h":[21,21]},{"noi":"Hà Tiên: Kiên Giang","cay":"Khoai củ","g":[3,3],"h":[7,7]},{"noi":"Hà Tiên: Kiên Giang","cay":"Bắp","g":[5,5],"h":[8,8]},{"noi":"Hà Tiên: Kiên Giang","cay":"Mía","g":[3,3],"h":[7,7]}],"ruong":{"B":[{"ten":"Vụ mùa","c":[5,6],"h":[8,10]},{"ten":"Vụ chiêm","c":[11,12],"h":[16,17]},{"ten":"Nước ngập đồng thấp","nuoc":[6.6,12.8]}],"T":[{"ten":"Lúa ở Quảng Bình, sách chỉ ghi tháng gặt","h":[5,5],"thieu":true},{"ten":"Mùa mưa ở Trung Kỳ","nuocDg":[9,12]}],"N":[{"ten":"Phiên An, lúa sớm","g":[4,4],"c":[6,6],"h":[10,10]},{"ten":"Phiên An, lúa muộn","g":[5,5],"c":[7,7],"h":[11,11]},{"ten":"Vĩnh An, ruộng nước","g":[6,6],"c":[8,8],"h":[12,12]},{"ten":"Kiến Đăng, gần Mỹ Tho","g":[6,7],"c":[8,9],"h":[13,14]}]},"chuRuong":{"B":"Vụ mùa vẽ theo Phan Kế Bính (gặt tháng tám, tháng chín) và sách năm 1889 (gặt tháng mười). Vụ chiêm theo Phan Kế Bính. Đồng ngập theo sách năm 1889.","T":"Miền Trung mình mới tìm được một tháng gặt chắc chắn, của Quảng Bình. Phần gạch chéo là chỗ chưa biết. Mùa mưa vẽ theo sách năm 1900.","N":"Miền Nam một năm một vụ. Bốn thửa này lấy từ Gia Định thành thông chí, viết khoảng năm 1820. Bảng đủ các nơi nằm cuối trang."},"cadao":{"1":["Tháng giêng là tháng ăn chơi,","Tháng hai trồng đậu, trồng khoai, trồng cà."],"2":["Tháng giêng chân bước đi cày,","Tháng hai vãi lúa ngày ngày siêng năng."],"3":["Tháng ba thì đậu đã già,","Ta đi, ta hái về nhà phơi khô."],"4":["Tháng tư đi tậu trâu bò,","Để ta sắp sửa làm mùa tháng năm."],"5":["Tháng năm gặt hái đã xong,","Nhờ trời một mẫu năm nong thóc đầy."],"6":["Tháng tư mua nứa đan thuyền,","Tháng năm tháng sáu gặt miền ruộng chiêm."],"7":["Tháng sáu buôn nhãn bán trăm,","Tháng bảy hôm rằm, xá tội vong nhân."],"8":["Tháng tám chơi đèn kéo quân,","Trở về tháng chín chung chân buôn hồng."],"9":["Tháng tám chơi đèn kéo quân,","Trở về tháng chín chung chân buôn hồng."],"10":["Thuận mưa lúa tốt đằng đằng,","Tháng mười gặt lúa ta ăn đầy nhà."],"11":["Tháng mười buôn thóc, bán bông,","Tháng một tháng chạp nên công hoàn thành."],"12":["Tháng chạp là tháng trồng khoai,","Tháng giêng trồng đậu, tháng hai trồng cà."]}}, A=window.AmLich||AmLich;
+const MIEN={B:'miền Bắc',T:'miền Trung',N:'miền Nam'};
+const LOAI=[['dong','Ngoài đồng'],['kieng','Các cụ kiêng'],['an','Bữa ăn'],['le','Lễ lạt'],['troi','Nhìn trời']];
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pad=n=>(n<10?'0':'')+n;
+const tenThang=(m,l)=>'tháng '+A.THANG[m-1].toLowerCase()+(l?' nhuận':'');
+const SO=['','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
+const tenNgay=d=>{if(d<=10)return'Mồng '+SO[d];const c=Math.floor(d/10),v=d%10;const dv=v===5?'lăm':(v===1&&c>1?'mốt':(v===4&&c>1?'tư':SO[v]));return(c===1?'Mười':SO[c][0].toUpperCase()+SO[c].slice(1)+' mươi')+(v?' '+dv:'')};
+const gach=(a,b,o)=>a===b?o+a:o+a+' đến '+b;
+const homnay=()=>{const n=new Date(Date.now()+7*3600e3);return A.jdFromDate(n.getUTCDate(),n.getUTCMonth()+1,n.getUTCFullYear())};
+const ngayDuong=jd=>{const d=A.jdToDate(jd);return d[0]+'/'+d[1]+'/'+d[2]};
+let jd=homnay(), vung='B', theoNay=true;
+try{const v=localStorage.getItem('nha-nong-mien');if(MIEN[v])vung=v}catch(e){}
+
+function am(j){const d=A.jdToDate(j);const l=A.solarToLunar(d[0],d[1],d[2]);l.dg=d[1];l.tk=A.tietKhiIndex(j);return l}
+// Các cột tháng của năm âm y, kể cả tháng nhuận
+function cot(y){const n=A.leapMonthOf(y),r=[];
+  for(let m=1;m<=12;m++){r.push({m,l:false});if(m===n)r.push({m,l:true})}
+  r.forEach(c=>{const s=A.lunarToSolar(1,c.m,y,c.l);c.bd=A.jdFromDate(s[0],s[1],s[2])});
+  const t=A.lunarToSolar(1,1,y+1,false),het=A.jdFromDate(t[0],t[1],t[2]);
+  r.forEach((c,i)=>{c.kt=i+1<r.length?r[i+1].bd:het;const doi=n===c.m;c.v0=c.m+(doi&&c.l?.5:0);c.w=doi?.5:1});return r}
+// Mục có rơi vào ngày này không
+function trung(m,l,j){
+  if(m.th)return m.th.includes(l.month);
+  if(m.dg)return m.dg.includes(l.dg);
+  if(m.ng)return l.month===m.ng[0]&&l.day>=m.ng[1]&&l.day<=m.ng[2]&&!l.leap;
+  if(m.mot)return l.day===1;
+  if(m.tk!=null)return l.tk===m.tk;
+  if(m.cuoi)return l.month===12&&am(j+1).month===1;
+  return false}
+function khi(m){
+  if(m.qn)return'quanh năm';
+  if(m.th){const a=m.th,lien=a.every((x,i)=>!i||x===a[i-1]+1);return'tháng '+(a.length>1&&lien?a[0]+' đến '+a[a.length-1]:a.join(', '))+' âm'}
+  if(m.dg)return'tháng '+m.dg[0]+' đến '+m.dg[m.dg.length-1]+' dương';
+  if(m.ng)return gach(m.ng[1],m.ng[2],'')+' tháng '+m.ng[0]+' âm';
+  if(m.mot)return'mồng một hằng tháng';if(m.tk!=null)return'tiết '+A.TIET_KHI[m.tk];if(m.cuoi)return'đêm cuối năm';return''}
+// Bảng mùa vụ miền Nam thành từng việc của tháng
+function viecVu(thang){
+  const trongKhoang=(k)=>k&&[thang,thang+12].some(x=>x>=k[0]&&x<=k[1]);
+  const gom=(ten,loc)=>{const o={};D.vu.filter(loc).forEach(v=>(o[v.cay]=o[v.cay]||[]).push(v.noi));
+    return Object.keys(o).map(c=>({l:'dong',t:ten(c),c:'Ở '+o[c].join('; ')+'.',n:'aub',tr:'295–302',khi:'tháng '+thang+' âm'}))};
+  const lua=c=>/^Lúa/.test(c);
+  return[...gom(c=>'Gặt '+c.toLowerCase(),v=>lua(v.cay)&&trongKhoang(v.h)),...gom(c=>'Cấy '+c.toLowerCase(),v=>trongKhoang(v.c)),
+    ...gom(c=>'Gieo '+c.toLowerCase(),v=>lua(v.cay)&&trongKhoang(v.g)),
+    ...gop('Thu hoạch',v=>!lua(v.cay)&&trongKhoang(v.h),thang),...gop('Trồng',v=>!lua(v.cay)&&trongKhoang(v.g),thang)]}
+function gop(ten,loc,thang){const o={};D.vu.filter(loc).forEach(v=>(o[v.cay]=o[v.cay]||[]).push(v.noi));const k=Object.keys(o);
+  if(!k.length)return[];return[{l:'dong',t:ten+' '+k.map(x=>x.toLowerCase()).join(', '),c:k.map(x=>x+': '+o[x].join('; ')).join('. ')+'.',n:'aub',tr:'295–302',khi:'tháng '+thang+' âm'}]}
+
+function veMuc(m){const d=el('article','m');d.append(el('h4','',m.t),el('p','',m.c));
+  const p=el('p','cn'),g=D.nguon[m.n],k=m.khi||khi(m);
+  p.append([m.noi,k].filter(Boolean).map((x,i)=>i?x:x[0].toUpperCase()+x.slice(1)).join(', ')+(m.noi||k?'. ':''));
+  const a=el('a','',g.ngan);a.href=g.url;p.append(a,', tr. '+m.tr.replace(/–/g,' đến '));d.append(p);return d}
+function veNhom(cha,ds,trong){const rong=[];LOAI.forEach(([l,ten])=>{const x=ds.filter(m=>m.l===l);if(!x.length){rong.push(ten.toLowerCase());return}
+  const s=el('section','nhom');s.append(el('h3','',ten));x.forEach(m=>s.append(veMuc(m)));cha.append(s)});
+  if(trong&&rong.length){const s=el('section','nhom');s.append(el('h3','','Còn trống'),el('p','trong',trong+' về: '+rong.join(', ')+'.'));cha.append(s)}}
+
+// Hình ruộng
+const NS='http://www.w3.org/2000/svg';
+const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function giaiDoan(r,v){for(const x of[v,v+12]){
+    const dau=r.g?r.g[0]:r.c?r.c[0]:r.h[0],h2=r.h[1]+1;if(x<dau||x>=h2)continue;
+    if(r.c&&x<r.c[0])return{k:'gieo',h:.2+.12*Math.min(1,(x-dau)/1)};
+    if(r.c&&x<r.c[1]+1)return{k:'cay',h:.3+.12*(x-r.c[0])/(r.c[1]+1-r.c[0])};
+    if(x<r.h[0]){const f=(x-(r.c[1]+1))/(r.h[0]-r.c[1]-1||1);return{k:'lon',h:.42+.5*f,f}}
+    return{k:'gat',h:.95,f:(x-r.h[0])/(h2-r.h[0])}}return null}
+function veRuong(cots){
+  const cho=$('ruong');cho.textContent='';const W=Math.max(300,Math.round(cho.clientWidth||900)),n=cots.length,cw=W/n,H=W<600?66:82;
+  const ds=D.ruong[vung];const x0=(()=>{const i=cots.findIndex(c=>jd>=c.bd&&jd<c.kt);return i<0?null:(i+(jd-cots[i].bd+.5)/(cots[i].kt-cots[i].bd))*cw})();
+  ds.forEach((r,ri)=>{cho.append(el('p','ten',r.ten));
+    const g=sv('svg',{viewBox:'0 0 '+W+' '+(H+24),role:'img','aria-label':moTa(r)});
+    const day=H-12;
+    const vtai=px=>{const i=Math.min(n-1,Math.floor(px/cw)),c=cots[i],f=px/cw-i;return{v:c.v0+f*c.w,j:c.bd+f*(c.kt-c.bd)}};
+    if(r.nuoc||r.nuocDg){
+      const cao=px=>{const q=vtai(px);let t;if(r.nuoc)t=(q.v-r.nuoc[0])/(r.nuoc[1]-r.nuoc[0]);else{const d=A.jdToDate(Math.floor(q.j)),y=d[2];const a=A.jdFromDate(1,r.nuocDg[0],y),b=A.jdFromDate(31,12,y);t=(q.j-a)/(b-a)}
+        return t<0||t>1?0:Math.min(1,6*t,6*(1-t))*(day-22)};
+      let p='M0 '+day;for(let x=0;x<=W;x+=3){const c=x<W?cao(Math.min(x,W-.01)):cao(W-.01);p+=' L'+x+' '+(day-(c?c+2*Math.sin(x/9):0)).toFixed(1)}
+      g.append(sv('path',{d:p+' L'+W+' '+day+' Z',fill:'var(--nuoc)'}),sv('rect',{x:0,y:day,width:W,height:12,fill:'var(--dat)'}));
+    }else{
+      g.append(sv('rect',{x:0,y:day,width:W,height:12,fill:'var(--dat)'}));
+      const b=W<600?5.4:8;let non='',xanh='',chin='',ra='';
+      for(let i=0;(i+.5)*b<W;i++){const x=(i+.5)*b,s=giaiDoan(r,vtai(x).v);
+        if(!s){if(r.thieu){ra+='M'+(x-3).toFixed(1)+' '+day+' l8 -14 '}else if(i%2)ra+='M'+x.toFixed(1)+' '+day+' v-4 ';continue}
+        const h=s.h*(day-6)*(1+.06*Math.sin(i*2.3)),n1=(i%3-1)*b*.25;
+        if(s.k==='gat'){ // đã gặt tới đâu thì còn gốc rạ tới đó
+          if(s.f>.8){chin+='M'+x.toFixed(1)+' '+day+' v-7 ';continue}
+          chin+='M'+x.toFixed(1)+' '+day+' q0 '+(-h*.7).toFixed(1)+' '+(b*.3).toFixed(1)+' '+(-h).toFixed(1)+' q'+(b*.5).toFixed(1)+' -3 '+(b*.75).toFixed(1)+' 6 '}
+        else{const d='M'+x.toFixed(1)+' '+day+' q0 '+(-h*.6).toFixed(1)+' '+n1.toFixed(1)+' '+(-h).toFixed(1)+' M'+x.toFixed(1)+' '+day+' q0 '+(-h*.4).toFixed(1)+' '+(-b*.45).toFixed(1)+' '+(-h*.72).toFixed(1)+' M'+x.toFixed(1)+' '+day+' q0 '+(-h*.4).toFixed(1)+' '+(b*.45).toFixed(1)+' '+(-h*.72).toFixed(1)+' ';
+          if(s.k==='lon'&&s.f>.25)xanh+=d;else non+=d}}
+      const v=(d,m,w)=>d&&g.append(sv('path',{d,fill:'none',stroke:m,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}));
+      v(ra,r.thieu?'var(--vach)':'var(--dat)',1.6);v(non,'var(--non)',1.8);v(xanh,'var(--xanh)',1.9);v(chin,'var(--chin)',2.2);
+      // tên việc dưới chân ruộng
+      const nhan=(k,ten)=>{if(!k)return;const o=cots.map((c,i)=>[c,i]).filter(([c])=>[c.m,c.m+12].some(q=>q>=k[0]&&q<=k[1]));if(!o.length)return;
+        const day2=[[o[0][1]]];for(let i=1;i<o.length;i++){const z=day2[day2.length-1];if(o[i][1]===z[z.length-1]+1)z.push(o[i][1]);else day2.push([o[i][1]])}
+        day2.forEach(z=>{const t=sv('text',{x:((z[0]+z[z.length-1]+1)/2*cw).toFixed(1),y:H+17,'text-anchor':'middle','font-size':14,fill:'var(--chu)'});t.textContent=ten;g.append(t)})};
+      nhan(r.g,'gieo');nhan(r.c,'cấy');nhan(r.h,'gặt')}
+    if(x0!=null)g.append(sv('line',{x1:x0,x2:x0,y1:0,y2:H,stroke:'var(--do)','stroke-width':2.5}));
+    cho.append(g)});
+}
+function moTa(r){const t=(k,x)=>k?x+' tháng '+gach((k[0]-1)%12+1,(k[1]-1)%12+1,'')+'. ':'';
+  if(r.nuoc)return r.ten+', từ cuối tháng 6 đến tháng 12 âm';if(r.nuocDg)return r.ten+', tháng 9 đến 12 dương lịch';
+  return r.ten+'. '+t(r.g,'Gieo')+t(r.c,'Cấy')+t(r.h,'Gặt')}
+
+function ve(){
+  const l=am(jd),cots=cot(l.year),ten=tenThang(l.month,l.leap);
+  $('am').textContent=tenNgay(l.day)+' '+ten;
+  let a=jd,b=jd;while(am(a-1).tk===l.tk)a--;while(am(b+1).tk===l.tk)b++;
+  $('duong').textContent=(theoNay?'Hôm nay là ':'')+A.THU[A.weekday(jd)].replace(/^./,c=>theoNay?c.toLowerCase():c)+', '+ngayDuong(jd)+' dương lịch, năm '+A.canChiYear(l.year)+'. Tiết '+A.TIET_KHI[l.tk]+', từ '+ngayDuong(a).replace(/\/\d+$/,'')+' đến '+ngayDuong(b).replace(/\/\d+$/,'')+'.';
+  const d=A.jdToDate(jd);$('chon').value=d[2]+'-'+pad(d[1])+'-'+pad(d[0]);
+  document.querySelectorAll('.vung button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===vung)));
+  $('tieuruong').textContent='Đồng ruộng '+MIEN[vung]+' trong năm '+A.canChiYear(l.year);
+  const t=$('thang');t.textContent='';t.style.gridTemplateColumns='repeat('+cots.length+',minmax(0,1fr))';
+  cots.forEach(c=>{const x=el('button','',c.m+(c.l?'n':''));x.type='button';x.setAttribute('aria-label','Sang '+tenThang(c.m,c.l)+' âm lịch');x.setAttribute('aria-pressed',String(jd>=c.bd&&jd<c.kt));
+    x.onclick=()=>{jd=Math.min(c.bd+l.day-1,c.kt-1);theoNay=jd===homnay();ve();const y=[...$('thang').children][cots.indexOf(c)];if(y)y.focus()};t.append(x)});
+  veRuong(cots);
+  const cg=$('chugiai');cg.textContent='';const co=(m,x)=>{const li=el('li'),i=el('i');i.style.background=m;li.append(i,x);cg.append(li)};
+  co('var(--do)',theoNay?'hôm nay':'ngày đang xem');if(vung!=='T'){co('var(--non)','mạ non, mới cấy');co('var(--xanh)','lúa đang lớn')}co('var(--chin)','lúa chín, gặt');if(vung!=='N')co('var(--nuoc)',vung==='B'?'nước ngập':'mùa mưa');
+  $('churuong').textContent=D.chuRuong[vung]+(cots.length>12?' Cột có chữ n là tháng nhuận.':'');
+  const cua=D.muc.filter(m=>m.v===vung),ds=cua.filter(m=>m.qn||trung(m,l,jd));if(vung==='N')ds.unshift(...viecVu(l.month));
+  ds.sort((x,y)=>(x.ng||x.cuoi?0:1)-(y.ng||y.cuoi?0:1));
+  $('tieuviec').textContent=(theoNay?'Hôm nay':'Ngày này')+' ở '+MIEN[vung];
+  const v=$('viec');v.textContent='';veNhom(v,ds,'Mình chưa đọc được sách nào ghi cho '+MIEN[vung]+' vào ngày này');
+  const co2=[];for(const c of cots)if(jd>=c.bd&&jd<c.kt)for(let j=c.bd;j<c.kt;j++){const q=am(j);cua.forEach(m=>{if(j!==jd&&(m.ng||m.cuoi||m.mot||m.tk!=null)&&!ds.includes(m)&&!co2.includes(m)&&trung(m,q,j))co2.push(m)})}
+  if(co2.length){const s=el('section','nhom');s.append(el('h3','','Ngày khác trong '+ten));co2.forEach(m=>s.append(veMuc(m)));v.append(s)}
+  const cd=$('cadao');cd.textContent='';D.cadao[l.month].forEach((x,i)=>{if(i)cd.append(el('br'));cd.append(x)});
+  $('thangmot').textContent=l.month===11?' “Tháng một” ở đây là tháng mười một.':'';
+  $('tieuko').textContent='Không rõ tháng, '+MIEN[vung];const k=$('ko');k.textContent='';veNhom(k,cua.filter(m=>m.kt));
+  phu(cots)}
+function phu(cots){const g=$('phu');g.textContent='';const b=el('div','phu12');
+  Object.keys(MIEN).forEach(v=>{b.append(el('b','',MIEN[v][0].toUpperCase()+MIEN[v].slice(1)));
+    for(let m=1;m<=12;m++){const s=new Set();cots.filter(c=>c.m===m).forEach(c=>{for(let j=c.bd;j<c.kt;j++){const q=am(j);D.muc.forEach(x=>{if(x.v===v&&!x.mot&&trung(x,q,j))s.add(x)})}});
+      const so=s.size+(v==='N'?viecVu(m).length:0);const o=el('span',so?'o':'k0',so||'0');o.setAttribute('aria-label',MIEN[v]+', tháng '+m+': '+so+' mục');o.title='Tháng '+m;b.append(o)}});
+  g.append(b)}
+// phần tĩnh
+D.vu.forEach(v=>{const r=el('tr'),k=x=>x?gach((x[0]-1)%12+1,(x[1]-1)%12+1,'')+(x[0]>12?' năm sau':''):'';
+  [[v.cay+', '+v.noi,''],[k(v.g),'Gieo '],[k(v.c),v.c?'Cấy ':''],[k(v.h),'Thu ']].forEach(([x,n])=>{const c=el('td','',x);c.dataset.n=n;r.append(c)});$('vu').append(r)});
+Object.keys(D.nguon).forEach(k=>{const g=D.nguon[k],li=el('li'),a=el('a','',g.ten);a.href=g.url;li.append(a,(g.nam?', '+g.nam:'')+'. Nói về '+g.vung.replace(/^không ghi vùng$/,'nhà nông nói chung')+'.',el('p','',g.ghi));$('sach').append(li)});
+document.querySelectorAll('.vung button').forEach(b=>b.onclick=()=>{vung=b.dataset.v;try{localStorage.setItem('nha-nong-mien',vung)}catch(e){}ve()});
+const di=n=>{jd+=n;theoNay=jd===homnay();ve()};
+$('lui').onclick=()=>di(-1);$('toi').onclick=()=>di(1);$('nay').onclick=()=>{jd=homnay();theoNay=true;ve()};
+$('chon').onchange=e=>{const p=e.target.value.split('-').map(Number);if(p.length===3&&p[0]>=1900&&p[0]<=2100){jd=A.jdFromDate(p[2],p[1],p[0]);theoNay=jd===homnay();ve()}};
+let rong=0;addEventListener('resize',()=>{const w=$('ruong').clientWidth;if(w!==rong){rong=w;veRuong(cot(am(jd).year))}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&theoNay&&jd!==homnay()){jd=homnay();ve()}});
+ve();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>veRuong(cot(am(jd).year)));
+}
+</script>
+</body></html>

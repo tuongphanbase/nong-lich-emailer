@@ -1,5 +1,7 @@
 # Nông lịch -> Email every morning
 
+Live page: https://tuongphanbase.github.io/nong-lich-emailer/ (Lịch nhà nông xưa)
+
 Every morning at about 6:00 (Vietnam time) this sends one email with:
 
 - **Âm lịch**: today's lunar date, with the can chi of the day, month and

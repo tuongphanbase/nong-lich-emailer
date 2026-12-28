@@ -1,0 +1,61 @@
+:root{color-scheme:light dark;
+--nen:light-dark(#f3f7ee,#12180f);--chu:light-dark(#1b2616,#e7eedd);--nhat:light-dark(#52604a,#a9b69d);
+--ma:light-dark(#b9d96c,#33461a);--mach:light-dark(#1b2616,#eef5e2);--troi:light-dark(#dcecf1,#17262c);
+--vach:light-dark(#c9d5bd,#33402b);--dat:light-dark(#8a6446,#6d4f38);--non:light-dark(#8cc63f,#8fc94a);--xanh:light-dark(#3f8f2f,#57a845);
+--chin:light-dark(#d79a12,#e6b23a);--nuoc:light-dark(#5fa3bd,#3f7f98);--chonchu:light-dark(#1f5c1a,#a9dc7c);--trang:light-dark(#fff,#1b2417);--do:light-dark(#a3211f,#ff8d80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nen);color:var(--chu);font:400 17px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+.k{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,.ngay{font-family:"Phudu","Be Vietnam Pro",system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--chonchu);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--do);outline-offset:2px}
+.dau{background:var(--ma);color:var(--mach);padding:22px 0 20px}
+.dau h1{font-size:clamp(20px,3.4vw,26px);font-weight:600}
+.ngay{font-size:clamp(36px,7.4vw,60px);font-weight:700;margin:6px 0 6px}
+.phu{margin:0;max-width:62ch}
+.dk{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;align-items:center}
+.vung,.buoc{display:flex;gap:0}
+.vung button,.buoc button,.buoc input{min-height:46px;border:2px solid var(--mach);background:transparent;padding:0 15px;margin-left:-2px;cursor:pointer}
+.vung button:first-child,.buoc button:first-child{margin-left:0;border-radius:6px 0 0 6px}
+.vung button:last-child,.buoc>:last-child{border-radius:0 6px 6px 0}
+.vung button[aria-pressed=true]{background:var(--mach);color:var(--ma);font-weight:600}
+.buoc input{border-radius:0 6px 6px 0;min-width:0;width:158px;padding:0 10px}
+.dong{background:var(--troi);padding:16px 0 18px}
+.dong h2{font-size:22px;font-weight:600;margin-bottom:10px}
+.thang{display:grid;border-bottom:2px solid var(--chu)}
+.thang button{min-height:44px;padding:0;border:0;background:transparent;cursor:pointer;font-size:15px}
+.thang button:hover{background:var(--trang)}
+.thang button[aria-pressed=true]{background:var(--chu);color:var(--troi);font-weight:600}
+#ruong svg{display:block;width:100%;height:auto}
+.ten{margin:12px 0 0;font-weight:500;font-size:15px}
+.chuthich{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.chuthich i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.nho{font-size:14px;color:var(--nhat);max-width:72ch}
+.viec{padding:30px 0 10px}
+.viec h2,.bang h2,.sach h2,.kothang h2{font-size:clamp(24px,3.6vw,32px);font-weight:600;margin-bottom:14px}
+.luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.nhom{border-top:2px solid var(--chu);padding:12px 0 22px}
+.nhom h3{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--chonchu)}
+.m{margin:0 0 18px}.m h4{margin:0;font-size:19px;line-height:1.35;font-weight:600}
+.m p{margin:2px 0 3px;max-width:60ch}.m .cn{font-size:14px;color:var(--nhat);margin:0}
+.trong{margin:0;color:var(--nhat);max-width:52ch}
+.cadao{background:var(--ma);color:var(--mach);padding:26px 0;margin:14px 0 30px}
+.cadao blockquote{margin:0;font-size:clamp(20px,3vw,26px);line-height:1.5;font-weight:500}
+.cadao p{margin:8px 0 0;font-size:14px}.cadao a{color:inherit}
+.kothang,.bang,.sach{padding:6px 0 30px}
+.phuluc{width:100%;border-collapse:collapse;font-size:15px}
+.phuluc th,.phuluc td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--vach);vertical-align:top}
+.phuluc td{font-variant-numeric:tabular-nums}
+.phu12{display:grid;grid-template-columns:minmax(92px,auto) repeat(12,minmax(0,1fr));gap:3px;font-size:14px;text-align:center;margin:0 0 12px}
+.phu12 b{font-weight:600;text-align:left;align-self:center}.phu12 span{padding:9px 0;min-width:0}
+.phu12 .o{background:var(--ma);color:var(--mach)}.phu12 .k0{border:1px dashed var(--nhat);color:var(--nhat)}
+details{border-top:2px solid var(--chu);padding:4px 0}summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:600;gap:10px}
+summary::before{content:"+";font-size:22px;width:16px}details[open] summary::before{content:"\2212"}summary::-webkit-details-marker{display:none}
+.sach ul{padding:0;list-style:none;margin:0 0 20px}.sach li{padding:12px 0;border-bottom:1px solid var(--vach);max-width:76ch}
+.sach li p{margin:2px 0 0;font-size:15px;color:var(--nhat)}
+@media(max-width:720px){.luoi{grid-template-columns:minmax(0,1fr)}.k{padding:0 16px}.dk{gap:10px}.vung,.buoc{width:100%}.vung button{flex:1;padding:0 6px}.buoc button{flex:1 1 auto;padding:0 8px}.buoc input{flex:1 1 132px;width:132px}
+.phuluc,.phuluc tbody{display:block}.phuluc thead{display:none}.phuluc tr{display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 0;border-bottom:1px solid var(--vach)}.phuluc td{border:0;padding:1px 8px 1px 0}.phuluc td:first-child{grid-column:1/4;font-weight:600}.phuluc td::before{content:attr(data-n);color:var(--nhat);font-weight:400}
+.phu12{grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;font-size:13px}.phu12 b{grid-column:1/13;margin-top:8px}}
+@media(prefers-reduced-motion:no-preference){.vung button,.buoc button,.thang button{transition:background-color .15s}}

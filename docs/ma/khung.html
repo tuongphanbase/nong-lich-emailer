@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lịch nhà nông xưa</title>
+<meta name="description" content="Lịch nhà nông xưa ở ba miền Việt Nam. Chọn ngày và miền để xem ngày ấy các cụ làm ruộng gì, kiêng gì, ăn gì, theo tháng âm và tiết khí. Mỗi mục ghi rõ sách và số trang, chỗ nào chưa có sách ghi thì để trống.">
+<link rel="icon" href="data:,">
+<meta name="description" content="Ngày này các cụ làm ruộng gì, kiêng gì, ăn gì, theo từng miền, có ghi sách và số trang.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Phudu:wght@600;700&display=swap">
+<style>/*KIEU*/</style>
+</head>
+<body>
+<header class="dau"><div class="k">
+<h1>Lịch nhà nông xưa</h1>
+<p class="ngay" id="am" aria-live="polite">Đang tính ngày</p>
+<p class="phu" id="duong"></p>
+<div class="dk">
+<div class="vung" role="group" aria-label="Chọn miền"><button type="button" data-v="B">Miền Bắc</button><button type="button" data-v="T">Miền Trung</button><button type="button" data-v="N">Miền Nam</button></div>
+<div class="buoc" role="group" aria-label="Đổi ngày"><button type="button" id="lui" aria-label="Hôm trước">Trước</button><button type="button" id="nay">Hôm nay</button><button type="button" id="toi" aria-label="Hôm sau">Sau</button><input type="date" id="chon" aria-label="Chọn ngày dương lịch" min="1900-02-01" max="2100-12-31"></div>
+</div>
+</div></header>
+<main>
+<section class="dong"><div class="k">
+<h2 id="tieuruong"></h2>
+<div class="thang" id="thang" role="group" aria-label="Bấm để sang tháng âm khác"></div>
+<div id="ruong"></div>
+<ul class="chuthich" id="chugiai"></ul>
+<p class="nho" id="churuong"></p>
+</div></section>
+<section class="viec"><div class="k"><h2 id="tieuviec"></h2><div class="luoi" id="viec"></div></div></section>
+<section class="cadao"><div class="k"><blockquote id="cadao"></blockquote><p>Ca dao, theo <a href="https://vi.wikiquote.org/wiki/Ca_dao_Việt_Nam">Wikiquote tiếng Việt</a> (CC BY-SA). Nguồn không ghi câu này của miền nào.<span id="thangmot"></span></p></div></section>
+<section class="kothang"><div class="k"><h2 id="tieuko"></h2><p class="nho">Sách có kể nhưng không nói tháng nào, nên mình để riêng ở đây.</p><div class="luoi" id="ko"></div></div></section>
+<section class="bang"><div class="k"><h2>Sách ghi được tới đâu</h2>
+<p>Mỗi ô là số mục ghi rõ tháng mà mình đọc được cho miền đó. Ô viền đứt là tháng chưa có sách nào ghi.</p>
+<div id="phu"></div>
+<details><summary>Bảng mùa vụ miền Nam, đủ các nơi</summary><p class="nho">Tháng âm lịch, theo Gia Định thành thông chí, bản dịch Aubaret 1863, tr. 295 đến 302.</p><table class="phuluc"><thead><tr><th>Nơi và cây</th><th>Gieo, trồng</th><th>Cấy</th><th>Gặt, thu</th></tr></thead><tbody id="vu"></tbody></table></details>
+</div></section>
+<section class="sach"><div class="k"><h2>Sách đã đọc</h2><ul id="sach"></ul>
+<h2>Cách tính và chỗ chưa chắc</h2>
+<p class="phu">Ngày âm và tiết khí tính ngay trên trang theo giờ Việt Nam, bằng thuật toán của Hồ Ngọc Đức. Sách xưa ghi việc đồng theo tháng âm, gần như không ghi theo tiết khí, nên trang tra việc theo tháng âm. Tiết khí để bạn biết trời đang ở quãng nào. Năm nhuận, tháng nhuận dùng chung việc với tháng cùng số.</p>
+<p class="phu">Mỗi mục chỉ đúng cho nơi và thời cuốn sách ghi. Chuyện kiêng và chuyện nhìn trời là tục xưa, không phải lời khuyên.</p>
+</div></section>
+</main>
+<script>/*LICH*/</script>
+<script>/*TRANG*/</script>
+</body></html>
