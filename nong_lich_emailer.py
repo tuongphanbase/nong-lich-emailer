@@ -1,6 +1,10 @@
-"""Bot email nông lịch: mỗi sáng một email báo thời tiết hôm nay, tiết khí và lịch âm.
+"""Bot nông lịch: mỗi sáng thời tiết hôm nay, tiết khí và lịch âm.
 
-    python nong_lich_emailer.py generate   # soạn email vào thư mục email/
+Từ 30/12/2026 bot không gửi email riêng: mục hôm nay vào docs/digest.json và
+email "Tổng hợp buổi sáng" của emailer-dashboard có mục "Nông lịch hôm nay".
+
+    python nong_lich_emailer.py digest     # lưu mục hôm nay vào docs/digest.json (workflow chạy lệnh này)
+    python nong_lich_emailer.py generate   # soạn email riêng vào thư mục email/
     python nong_lich_emailer.py send       # gửi qua Gmail (GMAIL_ADDRESS, GMAIL_APP_PASSWORD, NONG_LICH_RECIPIENT)
     python nong_lich_emailer.py preview    # preview.html / preview.txt từ dữ liệu mẫu, không gọi mạng
 
@@ -427,21 +431,49 @@ def compose(today, cfg, weather, weather_error=None):
     return subject, build_plain_text(sections), build_html(sections)
 
 
-def generate(today, cfg, fetch=fetch_weather):
-    """Write today's draft into EMAIL_DIR and return its subject. A weather
-    failure still sends the calendar part, with a warning on the run."""
-    _clear_email_dir()
-    weather, error = None, None
+def read_weather(today, cfg, fetch=fetch_weather):
+    """(weather, error). A failure leaves the calendar part, with a warning on the run."""
     try:
         weather = fetch(cfg)
         if _weather_today(weather, today) is None:
             raise ValueError("no forecast for today")
+        return weather, None
     except Exception as e:  # noqa: BLE001 - the calendar part still goes out
-        weather, error = None, "lỗi khi đọc Open-Meteo"
         print(f"Weather fetch failed: {e}", file=sys.stderr)
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print("::warning title=bot-status::Không lấy được thời tiết từ Open-Meteo; "
                   "email chỉ có âm lịch và tiết khí.", flush=True)
+        return None, "lỗi khi đọc Open-Meteo"
+
+
+def digest(today, cfg, fetch=fetch_weather):
+    """Save today's part of the morning summary email (docs/digest.json):
+    the same sections as the email, one block each."""
+    weather, error = read_weather(today, cfg, fetch)
+    sections = build_sections(today, lunar_info(today), term_info(today), weather, cfg["city"],
+                              upcoming_events(today), error)
+    blocks = [{"type": "lines", "heading": heading, "lines": lines} for heading, lines in sections]
+    text = [f"{heading}: {line.removeprefix('- ')}" if i == 0 else line.removeprefix("- ")
+            for heading, lines in sections for i, line in enumerate(lines)]
+    botkit.save_digest(blocks=blocks, text=text, note="Thời tiết: Open-Meteo")
+    return blocks
+
+
+def cmd_digest():
+    today = today_vn()
+    cfg = settings()
+    print(f"nong_lich_emailer.py version {SCRIPT_VERSION}, today {today} ({am_lich.lunar_text(today)}), "
+          f"weather for {cfg['city']} ({cfg['lat']}, {cfg['lon']})")
+    digest(today, cfg)
+    botkit.mark_daily_done()
+    print(f"Saved {botkit.DIGEST_FILE}")
+
+
+def generate(today, cfg, fetch=fetch_weather):
+    """Write today's draft into EMAIL_DIR and return its subject. A weather
+    failure still sends the calendar part, with a warning on the run."""
+    _clear_email_dir()
+    weather, error = read_weather(today, cfg, fetch)
     subject, text, html_body = compose(today, cfg, weather, error)
     _write("subject.txt", subject)
     _write("body.txt", text)
@@ -492,9 +524,9 @@ def cmd_preview():
 
 
 def main():
-    commands = {"generate": cmd_generate, "send": cmd_send, "preview": cmd_preview}
+    commands = {"digest": cmd_digest, "generate": cmd_generate, "send": cmd_send, "preview": cmd_preview}
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
-        print("Usage: python nong_lich_emailer.py [generate|send|preview]", file=sys.stderr)
+        print("Usage: python nong_lich_emailer.py [digest|generate|send|preview]", file=sys.stderr)
         sys.exit(2)
     commands[sys.argv[1]]()
 

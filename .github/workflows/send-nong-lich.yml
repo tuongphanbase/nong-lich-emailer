@@ -2,19 +2,22 @@ name: Send Nong Lich Email
 
 on:
   schedule:
-    # From 23:03 UTC = 6:03 AM in Vietnam (UTC+7). GitHub starts scheduled
+    # From 22:03 UTC = 5:03 AM in Vietnam (UTC+7). GitHub starts scheduled
     # runs hours late or drops them, so several morning times are listed;
-    # the first scheduled run from 6:00 (Vietnam time) sends the day's email
+    # the first scheduled run from 5:00 (Vietnam time) does the day's job
     # and state/daily_done.json makes the rest of the day skip.
+    # Since 30/12/2026 no email of its own: the day's part goes to
+    # docs/digest.json, and emailer-dashboard's morning summary email (from
+    # 7:00) sends it.
+    - cron: "3 22 * * *"
+    - cron: "33 22 * * *"
     - cron: "3 23 * * *"
     - cron: "33 23 * * *"
     - cron: "3 0 * * *"
-    - cron: "33 0 * * *"
-    - cron: "3 1 * * *"
-  workflow_dispatch: {}   # lets you trigger it manually from the Actions tab
+  workflow_dispatch: {}   # lets you trigger it manually from the Actions tab (saves only, sends nothing)
 
 permissions:
-  contents: write   # commit latest.json (last email) and state/daily_done.json
+  contents: write   # commit docs/digest.json and state/daily_done.json
 
 concurrency:
   group: send-nong-lich
@@ -24,10 +27,6 @@ jobs:
   send-nong-lich:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      # Without the Gmail secrets, the Send step is skipped (with a warning)
-      # instead of failing the run every time.
-      HAS_GMAIL: ${{ secrets.GMAIL_ADDRESS != '' && secrets.GMAIL_APP_PASSWORD != '' && secrets.NONG_LICH_RECIPIENT != '' }}
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
@@ -40,45 +39,31 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Is today's email due?
+      - name: Is today's part due?
         id: due
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            python -c "import botkit; botkit.github_output_daily_due(6)"
+            python -c "import botkit; botkit.github_output_daily_due(5)"
           else
             echo "due=true" >> "$GITHUB_OUTPUT"   # a manual run always runs
           fi
 
-      - name: Generate email
+      - name: Save today's weather, solar term and lunar date for the morning summary
         if: steps.due.outputs.due == 'true'
         env:
           PYTHONUNBUFFERED: "1"
-          # Optional settings: add them as repository Variables to override.
           CITY_NAME: ${{ vars.CITY_NAME }}
           LATITUDE: ${{ vars.LATITUDE }}
           LONGITUDE: ${{ vars.LONGITUDE }}
           TIMEZONE: "Asia/Ho_Chi_Minh"
-        run: python nong_lich_emailer.py generate
+        run: python nong_lich_emailer.py digest
 
-      - name: Warn that the Gmail secrets are missing
-        if: steps.due.outputs.due == 'true' && env.HAS_GMAIL != 'true'
-        run: echo "::warning::GMAIL_ADDRESS / GMAIL_APP_PASSWORD / NONG_LICH_RECIPIENT secrets are not set, so no email was sent. Add them in Settings -> Secrets and variables -> Actions."
-
-      - name: Send email
-        if: steps.due.outputs.due == 'true' && env.HAS_GMAIL == 'true'
-        env:
-          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          NONG_LICH_RECIPIENT: ${{ secrets.NONG_LICH_RECIPIENT }}
-          TIMEZONE: "Asia/Ho_Chi_Minh"
-        run: python nong_lich_emailer.py send
-
-      - name: Save the last email and today's mark
+      - name: Save today's part and mark
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for f in latest.json state/daily_done.json; do
+          for f in docs/digest.json state/daily_done.json; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then

@@ -2,7 +2,10 @@
 
 Live page: https://tuongphanbase.github.io/nong-lich-emailer/ (Lịch nhà nông xưa)
 
-Every morning at about 6:00 (Vietnam time) this sends one email with:
+Every morning from about 5:00 (Vietnam time) this saves the day's part of the
+morning summary email to `docs/digest.json`. Since 30/12/2026 it sends no
+email of its own: emailer-dashboard's "Tổng hợp buổi sáng" email (from 7:00)
+has a "Nông lịch hôm nay" section with:
 
 - **Âm lịch**: today's lunar date, with the can chi of the day, month and
   year, and any holiday today.
@@ -33,11 +36,9 @@ Runs on GitHub Actions, like the other `*-emailer` repos, and shows on
 
 ## Setup
 
-Secrets (Settings -> Secrets and variables -> Actions -> New repository secret):
-
-- `GMAIL_ADDRESS`: the Gmail account that sends
-- `GMAIL_APP_PASSWORD`: a Gmail App Password (https://myaccount.google.com/apppasswords)
-- `NONG_LICH_RECIPIENT`: where the email goes (several addresses: comma-separated)
+The workflow needs no secrets now. To send a separate email by hand
+(`generate`, then `send`), set `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` and
+`NONG_LICH_RECIPIENT`.
 
 Optional repository Variables:
 
@@ -48,6 +49,7 @@ Optional repository Variables:
 
 ```
 pip install -r requirements.txt
+python nong_lich_emailer.py digest           # today's part of the morning summary into docs/digest.json
 python nong_lich_emailer.py preview          # preview.html / preview.txt from the sample forecast
 python nong_lich_emailer.py generate         # today's email into email/ (one Open-Meteo call)
 python -m unittest discover tests

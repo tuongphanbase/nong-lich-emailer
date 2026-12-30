@@ -174,6 +174,16 @@ class EmailTest(unittest.TestCase):
         self.assertIn("Đông chí", subject)
         self.assertNotIn("Hà Nội 12", subject)
 
+    def test_digest_has_the_email_sections(self):
+        blocks = bot.digest(date(2026, 12, 28), bot.settings({}), fetch=lambda cfg: sample_weather())
+        saved = bot.botkit.load_json(os.path.join("docs", "digest.json"))
+        self.assertEqual(saved["blocks"], blocks)
+        headings = [b["heading"] for b in blocks]
+        self.assertIn("Tiết khí", headings)
+        self.assertIn("Thời tiết Hà Nội", headings)
+        self.assertTrue(any(l.startswith("- Rét đậm") for b in blocks for l in b["lines"]))
+        self.assertTrue(saved["text"][0].startswith(headings[0] + ": Âm lịch"))
+
     def test_upcoming_has_tet(self):
         events = dict(bot.upcoming_events(date(2027, 2, 1)))
         self.assertIn("Tết Nguyên đán (mùng 1)", events[date(2027, 2, 6)])
