@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-31T02:08:03+00:00",
+  "note": "Thời tiết: Open-Meteo",
+  "blocks": [
+    {
+      "type": "lines",
+      "heading": "Thứ năm, 31/12/2026",
+      "lines": [
+        "Âm lịch: 23 tháng Mười một năm Bính Ngọ",
+        "Ngày Kỷ Mão, tháng Canh Tý, năm Bính Ngọ"
+      ]
+    },
+    {
+      "type": "lines",
+      "heading": "Tiết khí",
+      "lines": [
+        "Đông chí (từ 22/12, ngày thứ 10). Giữa mùa đông, ngày ngắn nhất và đêm dài nhất năm.",
+        "Tiết sau: Tiểu hàn ngày 5/1 (còn 5 ngày). Bắt đầu những đợt rét đậm."
+      ]
+    },
+    {
+      "type": "lines",
+      "heading": "Thời tiết Hà Nội",
+      "lines": [
+        "Hôm nay: Nhiều mây, âm u, 16–23°C, khả năng mưa 8%",
+        "Lúc 09:00: 18°C (cảm giác 19°C), độ ẩm 85%",
+        "Gió tới 17 km/h, UV 4.8, mặt trời mọc 06:32, lặn 17:25",
+        "- Sáng và tối trời lạnh, nhớ mang áo ấm.",
+        "Ngày mai 1/1: Nhiều mây, âm u, 14–20°C, khả năng mưa 6%",
+        "Thứ bảy 2/1: Nhiều mây, âm u, 12–18°C, khả năng mưa 0%"
+      ]
+    },
+    {
+      "type": "lines",
+      "heading": "7 ngày tới",
+      "lines": [
+        "1/1 (24 tháng Mười một): Tết Dương lịch"
+      ]
+    }
+  ],
+  "items": [],
+  "text": [
+    "Thứ năm, 31/12/2026: Âm lịch: 23 tháng Mười một năm Bính Ngọ",
+    "Ngày Kỷ Mão, tháng Canh Tý, năm Bính Ngọ",
+    "Tiết khí: Đông chí (từ 22/12, ngày thứ 10). Giữa mùa đông, ngày ngắn nhất và đêm dài nhất năm.",
+    "Tiết sau: Tiểu hàn ngày 5/1 (còn 5 ngày). Bắt đầu những đợt rét đậm.",
+    "Thời tiết Hà Nội: Hôm nay: Nhiều mây, âm u, 16–23°C, khả năng mưa 8%",
+    "Lúc 09:00: 18°C (cảm giác 19°C), độ ẩm 85%",
+    "Gió tới 17 km/h, UV 4.8, mặt trời mọc 06:32, lặn 17:25",
+    "Sáng và tối trời lạnh, nhớ mang áo ấm.",
+    "Ngày mai 1/1: Nhiều mây, âm u, 14–20°C, khả năng mưa 6%",
+    "Thứ bảy 2/1: Nhiều mây, âm u, 12–18°C, khả năng mưa 0%",
+    "7 ngày tới: 1/1 (24 tháng Mười một): Tết Dương lịch"
+  ]
+}
